@@ -45,8 +45,8 @@ export function ProjectGrid() {
             onClick={() => setActive(filter.key)}
             className={`px-4 py-1.5 rounded-lg text-sm font-medium border transition-all duration-200 ${
               active === filter.key
-                ? "border-accent.blue text-accent.blue bg-accent.blue/10 shadow-xs"
-                : "border-border/80 text-muted-foreground hover:border-accent.blue/40 hover:text-foreground"
+                ? "border-accent text-accent bg-accent/10 shadow-xs"
+                : "border-border/80 text-muted-foreground hover:border-accent/40 hover:text-foreground"
             }`}
           >
             {t(`filters.${filter.key}`)}

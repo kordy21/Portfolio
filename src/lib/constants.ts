@@ -10,10 +10,17 @@ export const SITE_CONFIG = {
   github: "https://github.com/kordy21",
   linkedin: "https://www.linkedin.com/in/mohamed-abdelhamed-9a756320a",
   description:
-    "Full-Stack Developer with 2.5+ years building production-ready web applications, admin dashboards, and business platforms.",
+    "Full-Stack Developer specializing in frontend, with 3+ years building production-ready web applications, admin dashboards, and business platforms.",
   descriptionAr:
-    "مطور Full-Stack بخبرة تزيد على سنتين ونصف في بناء تطبيقات ويب جاهزة للإنتاج.",
+    "مطور Full-Stack متخصص في الواجهة الأمامية، بخبرة تزيد على 3 سنوات في بناء تطبيقات ويب جاهزة للإنتاج.",
 } as const;
+
+// Set NEXT_PUBLIC_SITE_URL to the custom domain; Vercel's production URL is the fallback.
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
 
 export const NAV_LINKS = [
   { href: "/", key: "nav.home" },

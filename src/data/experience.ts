@@ -80,6 +80,20 @@ export const experiences: Experience[] = [
       },
     ],
   },
+  {
+    id: "freelance",
+    company: { en: "Freelance", ar: "عمل حر" },
+    role: { en: "Web Developer", ar: "مطور ويب" },
+    period: { en: "2023 – 2024 · about 8 months", ar: "2023 – 2024 · حوالي 8 شهور" },
+    periodStart: "2023-11",
+    periodEnd: "2024-06",
+    description: {
+      en: "Freelance web development work before joining Fassla.",
+      ar: "شغل حر في تطوير الويب قبل الانضمام لفاصلة.",
+    },
+    technologies: [],
+    achievements: [],
+  },
 ];
 
 export interface Education {

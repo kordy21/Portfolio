@@ -20,7 +20,7 @@
   "about": {
     "title": "About Me",
     "subtitle": "Engineer & Builder",
-    "summary": "Full-Stack Developer with 2.5+ years of experience building production-ready web applications, admin dashboards, and business platforms. I specialize in React.js and Next.js, with a passion for clean architecture, scalable interfaces, and seamless API integration, with hands-on experience in real-time dashboards and online payment gateway integrations.",
+    "summary": "Full-Stack Developer specializing in frontend, with 3+ years of experience building production-ready web applications, admin dashboards, and business platforms. I specialize in React.js and Next.js, with a passion for clean architecture, scalable interfaces, and seamless API integration, with hands-on experience in real-time dashboards and online payment gateway integrations.",
     "philosophy_title": "Engineering Philosophy",
     "philosophy": "I believe great software is built at the intersection of clean code and thoughtful design. Every component should have a single responsibility, every interface should be intuitive, and every application should perform as well as it looks.",
     "cta": "View Full Experience",
@@ -100,8 +100,7 @@
   },
   "footer": {
     "tagline": "Building the web, one component at a time.",
-    "rights": "All rights reserved.",
-    "madeWith": "Made with"
+    "rights": "All rights reserved."
   },
   "common": {
     "loading": "Loading...",
@@ -123,11 +122,11 @@
     "current": "EN"
   },
   "meta": {
-    "home_title": "Mohamed Abdelhamed — Full-Stack Developer",
-    "home_desc": "Full-Stack Developer building fast, scalable web applications with React.js and Next.js.",
-    "about_title": "About — Mohamed Abdelhamed",
-    "projects_title": "Projects — Mohamed Abdelhamed",
-    "experience_title": "Experience — Mohamed Abdelhamed",
-    "contact_title": "Contact — Mohamed Abdelhamed"
+    "home_title": "Mohamed Abdelhamed — Full-Stack Developer | Frontend Specialist",
+    "home_desc": "Full-Stack Developer and frontend specialist building fast, scalable web applications with React.js and Next.js.",
+    "about_title": "About",
+    "projects_title": "Projects",
+    "experience_title": "Experience",
+    "contact_title": "Contact"
   }
 }

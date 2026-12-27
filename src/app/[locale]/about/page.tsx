@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { Portrait } from "@/components/ui/Portrait";
 import { getTranslations } from "next-intl/server";
 import { GraduationCap, Globe, CheckCircle2 } from "lucide-react";
 import { Reveal } from "@/components/animations/Reveal";
@@ -34,7 +34,7 @@ export default async function AboutPage({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             <div className="lg:col-span-7">
               <Reveal>
-                <span className="text-xs font-mono text-accent.blue uppercase tracking-widest mb-4 block">
+                <span className="text-xs font-mono text-accent uppercase tracking-widest mb-4 block">
                   {t("subtitle")}
                 </span>
               </Reveal>
@@ -47,32 +47,15 @@ export default async function AboutPage({
                 </p>
               </Reveal>
               <Reveal delay={0.3}>
-                <p className="text-sm text-muted-foreground italic border-s-2 border-accent.blue ps-4">
+                <p className="text-sm text-muted-foreground italic border-s-2 border-accent ps-4">
                   {t("currentFocus")}
                 </p>
               </Reveal>
             </div>
 
-            {/* Profile Visual (5 cols) */}
             <div className="lg:col-span-5">
               <Reveal delay={0.2}>
-                <div className="relative rounded-2xl overflow-hidden border border-border/80 bg-card p-3 shadow-xl">
-                  <div className="relative aspect-square rounded-xl overflow-hidden bg-muted">
-                    <Image
-                      src="/images/profile-2.jpeg"
-                      alt="Mohamed Abdelhamed"
-                      fill
-                      priority
-                      className="object-cover"
-                      sizes="(max-width: 1024px) 100vw, 420px"
-                    />
-                    <div className="absolute inset-0 bg-linear-to-t from-background via-background/50 to-transparent" />
-                    <div className="absolute bottom-4 start-4 end-4">
-                      <p className="text-sm font-semibold text-foreground">Mohamed Abdelhamed</p>
-                      <p className="text-xs text-accent.blue font-mono">Frontend Engineer • Target Digital Solution</p>
-                    </div>
-                  </div>
-                </div>
+                <Portrait src="/images/portrait.webp" alt="Mohamed Abdelhamed" priority />
               </Reveal>
             </div>
           </div>
@@ -86,7 +69,7 @@ export default async function AboutPage({
             {stats.map((stat, idx) => (
               <StaggerItem key={stat.value}>
                 <div className="text-center p-4 rounded-xl border border-border/60 bg-card/40">
-                  <div className={`text-4xl sm:text-5xl font-bold mb-2 ${idx === 1 ? 'text-accent.blue' : 'text-foreground'}`}>
+                  <div className={`text-4xl sm:text-5xl font-bold mb-2 ${idx === 1 ? 'text-accent' : 'text-foreground'}`}>
                     {stat.value}
                   </div>
                   <div className="text-xs sm:text-sm text-muted-foreground">
@@ -108,7 +91,7 @@ export default async function AboutPage({
             </Reveal>
             <Reveal delay={0.1}>
               <div className="p-6 border border-border/90 rounded-xl bg-card/50 relative overflow-hidden">
-                <div className="absolute top-0 end-0 w-32 h-32 bg-accent.blue/5 rounded-full blur-2xl pointer-events-none" />
+                <div className="absolute top-0 end-0 w-32 h-32 bg-accent/5 rounded-full blur-2xl pointer-events-none" />
                 <p className="text-base text-muted-foreground leading-relaxed">{t("philosophy")}</p>
               </div>
             </Reveal>
@@ -125,10 +108,10 @@ export default async function AboutPage({
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {skillCategories.map((cat, i) => (
               <Reveal key={cat.id} delay={i * 0.06}>
-                <div className="p-5 border border-border/80 rounded-xl h-full hover:border-accent.blue/40 bg-card/40 transition-colors">
-                  <h3 className="text-xs font-mono text-accent.blue uppercase tracking-widest mb-4 flex items-center justify-between">
+                <div className="p-5 border border-border/80 rounded-xl h-full hover:border-accent/40 bg-card/40 transition-colors">
+                  <h3 className="text-xs font-mono text-accent uppercase tracking-widest mb-4 flex items-center justify-between">
                     <span>{locale === "ar" ? cat.label.ar : cat.label.en}</span>
-                    <span className="w-1.5 h-1.5 rounded-full bg-accent.blue/60" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-accent/60" />
                   </h3>
                   <div className="flex flex-wrap gap-1.5">
                     {cat.skills.map((skill) => (
@@ -151,8 +134,8 @@ export default async function AboutPage({
           <StaggerContainer className="space-y-6">
             {education.map((edu) => (
               <StaggerItem key={edu.id}>
-                <div className="flex gap-4 p-6 border border-border/90 rounded-xl hover:border-accent.blue/40 bg-card/40 transition-colors">
-                  <div className="shrink-0 w-11 h-11 rounded-lg border border-accent.blue/30 bg-accent.blue/10 flex items-center justify-center text-accent.blue">
+                <div className="flex gap-4 p-6 border border-border/90 rounded-xl hover:border-accent/40 bg-card/40 transition-colors">
+                  <div className="shrink-0 w-11 h-11 rounded-lg border border-accent/30 bg-accent/10 flex items-center justify-center text-accent">
                     <GraduationCap size={20} />
                   </div>
                   <div>
@@ -165,7 +148,7 @@ export default async function AboutPage({
                     <div className="flex items-center gap-3 text-xs text-muted-foreground font-mono">
                       <span>{getLocalizedValue(edu.period, locale)}</span>
                       <span>·</span>
-                      <span className="text-accent.blue font-semibold">{getLocalizedValue(edu.grade, locale)}</span>
+                      <span className="text-accent font-semibold">{getLocalizedValue(edu.grade, locale)}</span>
                     </div>
                   </div>
                 </div>
@@ -187,8 +170,8 @@ export default async function AboutPage({
               { lang: t("english"), level: t("english_level") },
             ].map(({ lang, level }) => (
               <StaggerItem key={lang}>
-                <div className="flex items-center gap-4 p-5 border border-border/80 rounded-xl bg-card/40 hover:border-accent.blue/30 transition-colors">
-                  <div className="shrink-0 w-10 h-10 rounded-lg border border-border flex items-center justify-center text-accent.blue">
+                <div className="flex items-center gap-4 p-5 border border-border/80 rounded-xl bg-card/40 hover:border-accent/30 transition-colors">
+                  <div className="shrink-0 w-10 h-10 rounded-lg border border-border flex items-center justify-center text-accent">
                     <Globe size={18} />
                   </div>
                   <div>

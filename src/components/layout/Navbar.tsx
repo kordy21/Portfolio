@@ -37,11 +37,11 @@ export function Navbar() {
         {/* Logo */}
         <Link
           href={`/${locale}`}
-          className="font-semibold text-sm tracking-tight hover:text-accent.blue transition-colors"
+          className="font-semibold text-sm tracking-tight hover:text-accent transition-colors"
           aria-label="Home"
         >
           {locale === "ar" ? SITE_CONFIG.nameAr : SITE_CONFIG.name}
-          <span className="text-accent.blue font-bold">.</span>
+          <span className="text-accent font-bold">.</span>
         </Link>
 
         {/* Desktop Nav */}
@@ -60,7 +60,7 @@ export function Navbar() {
                 {isActive && (
                   <motion.span
                     layoutId="nav-underline"
-                    className="absolute inset-x-3 -bottom-px h-[2px] bg-accent.blue rounded-full"
+                    className="absolute inset-x-3 -bottom-px h-[2px] bg-accent-solid rounded-full"
                     transition={{ type: "spring", stiffness: 400, damping: 30 }}
                   />
                 )}

@@ -18,6 +18,8 @@ export interface Project {
   liveUrl?: string;
   githubUrl?: string;
   featured?: boolean;
+  /** Illustrative front-end snippet for the project walkthrough. */
+  codeSample?: string;
   image: string;
   gallery?: string[];
   keyFeatures?: LocalizedString[];
@@ -47,10 +49,10 @@ export const projects: Project[] = [
     },
     role: {
       en: "Led frontend implementation for both the public-facing platform and the highly customized enterprise administrative dashboard.",
-      ar: "قادة تنفيذ الواجهة الأمامية لكل من المنصة العامة ولوحة التحكم الإدارية المؤسسية المخصصة للغاية.",
+      ar: "قيادة تنفيذ الواجهة الأمامية لكل من المنصة العامة ولوحة التحكم الإدارية المؤسسية المخصصة للغاية.",
     },
     category: { en: "Healthcare Platform", ar: "منصة رعاية صحية" },
-    technologies: ["Next.js", "React 19", "Vite", "Socket.IO", "TanStack Query", "Redux Toolkit", "Tailwind CSS", "DaisyUI", "Bootstrap", "ApexCharts", "Leaflet", "Framer Motion"],
+    technologies: ["Next.js", "React 19", "TypeScript", "Vite", "Socket.IO", "TanStack Query", "Redux Toolkit", "Tailwind CSS", "DaisyUI", "Bootstrap", "ApexCharts", "Leaflet", "Framer Motion"],
     year: "2026",
     featured: true,
     image: "/images/projects/carehub/cover.webp",
@@ -59,6 +61,19 @@ export const projects: Project[] = [
       "/images/projects/carehub/02.webp",
     ],
     liveUrl: "https://carehub.eg/ar",
+    codeSample: `export function useLiveEmergencies() {
+  const client = useQueryClient();
+
+  useEffect(() => {
+    const refresh = () =>
+      client.invalidateQueries({ queryKey: ["emergencies"] });
+
+    socket.on("emergency:created", refresh);
+    return () => {
+      socket.off("emergency:created", refresh);
+    };
+  }, [client]);
+}`,
     keyFeatures: [
       { en: "Home ICU, Emergency & Home-Care Service Pages", ar: "صفحات العناية المركزة المنزلية والطوارئ والرعاية المنزلية" },
       { en: "Interactive Medical Blog & Doctors Directory", ar: "مدونة طبية تفاعلية ودليل أطباء" },
@@ -109,7 +124,7 @@ export const projects: Project[] = [
 
   {
     slug: "sabortak",
-    title: { en: "Sabortak", ar: "سبورتك" },
+    title: { en: "Sabortk", ar: "سبورتك" },
     shortDescription: {
       en: "A modern, feature-rich educational marketplace and e-learning platform.",
       ar: "سوق تعليمي حديث ومنصة تعلم إلكتروني مليئة بالميزات.",
@@ -165,8 +180,8 @@ export const projects: Project[] = [
       ar: "تطوير هندسة متعددة البوابات موحدة تحافظ على هوية العلامة التجارية المتسقة أثناء خدمة وظائف الأعمال المختلفة، إلى جانب لوحة تحكم ERP مركزية للعمليات الداخلية المعقدة.",
     },
     solution: {
-      en: "Built three separate React 19 (CRA) client apps sharing one Tailwind/DaisyUI design system and a unified backend, plus a Vite-based Bootstrap dashboard with FullCalendar scheduling, TanStack tables and ApexCharts reporting. Integrated Paymob payments and Bosta/Mylerz shipping, and a vendor portal with paperwork tracking.",
-      ar: "بناء ثلاثة تطبيقات عملاء مستقلة بـ React 19 (CRA) تشترك في نظام تصميم Tailwind/DaisyUI وباك إند موحد، مع لوحة تحكم بـ Vite و Bootstrap تضم جدولة FullCalendar وجداول TanStack وتقارير ApexCharts. دمج دفع Paymob وشحن Bosta/Mylerz وبوابة للبائعين مع تتبع الأوراق الرسمية.",
+      en: "Built three separate React 19 (CRA) client apps sharing one Tailwind/DaisyUI design system, plus a Vite-based Bootstrap dashboard with FullCalendar scheduling, TanStack tables and ApexCharts reporting. Integrated Paymob payments and Bosta/Mylerz shipping, and a vendor portal with paperwork tracking.",
+      ar: "بناء ثلاثة تطبيقات عملاء مستقلة بـ React 19 (CRA) تشترك في نظام تصميم Tailwind/DaisyUI، مع لوحة تحكم بـ Vite و Bootstrap تضم جدولة FullCalendar وجداول TanStack وتقارير ApexCharts. دمج دفع Paymob وشحن Bosta/Mylerz وبوابة للبائعين مع تتبع الأوراق الرسمية.",
     },
     role: {
       en: "Frontend Developer responsible for the multi-portal client ecosystems and the central operational dashboard unifying data across all branches.",

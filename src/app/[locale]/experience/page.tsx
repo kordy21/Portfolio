@@ -56,15 +56,15 @@ export default async function ExperiencePage({
                   <StaggerItem key={exp.id}>
                     <div className="relative ps-14">
                       {/* Dot with blue glow */}
-                      <div className="absolute start-0 top-0 w-12 h-12 rounded-full border-2 border-accent.blue bg-background shadow-[0_0_12px_rgba(29,114,242,0.25)] flex items-center justify-center">
-                        <div className="w-2.5 h-2.5 rounded-full bg-accent.blue" />
+                      <div className="absolute start-0 top-0 w-12 h-12 rounded-full border-2 border-accent bg-background shadow-[0_0_12px_rgba(29,114,242,0.25)] flex items-center justify-center">
+                        <div className="w-2.5 h-2.5 rounded-full bg-accent-solid" />
                       </div>
 
                       <div>
                         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-3">
                           <div>
                             <h2 className="text-lg font-semibold text-foreground">{role}</h2>
-                            <p className="text-base text-accent.blue font-medium">{company}</p>
+                            <p className="text-base text-accent font-medium">{company}</p>
                           </div>
                           <div className="flex items-center gap-2 shrink-0">
                             <span className="text-xs font-mono text-muted-foreground bg-muted/80 border border-border/60 px-3 py-1.5 rounded-full">
@@ -84,6 +84,7 @@ export default async function ExperiencePage({
                         </p>
 
                         {/* Achievements */}
+                        {exp.achievements.length > 0 && (
                         <div className="mb-5">
                           <p className="text-xs font-mono text-muted-foreground uppercase tracking-widest mb-3">
                             {t("achievements")}
@@ -99,6 +100,7 @@ export default async function ExperiencePage({
                             ))}
                           </ul>
                         </div>
+                        )}
 
                         {/* Tech tags */}
                         <div className="flex flex-wrap gap-1.5">

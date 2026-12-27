@@ -85,7 +85,6 @@ export function Footer() {
             © {year} {locale === "ar" ? SITE_CONFIG.nameAr : SITE_CONFIG.name}.{" "}
             {t("footer.rights")}
           </span>
-          <span>{t("footer.madeWith")} React & Next.js</span>
         </div>
       </div>
     </footer>

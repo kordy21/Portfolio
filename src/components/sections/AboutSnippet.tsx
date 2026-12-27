@@ -1,6 +1,6 @@
 import { useTranslations, useLocale } from "next-intl";
 import Link from "next/link";
-import Image from "next/image";
+import { Portrait } from "@/components/ui/Portrait";
 import { ArrowUpRight, CheckCircle2, Code2 } from "lucide-react";
 import { Reveal } from "@/components/animations/Reveal";
 import { StaggerContainer, StaggerItem } from "@/components/animations/StaggerContainer";
@@ -17,7 +17,7 @@ export function AboutSnippet() {
           {/* Left: Heading + Profile photo visual (5 cols) */}
           <div className="lg:col-span-5">
             <Reveal>
-              <span className="text-xs font-mono text-accent.blue uppercase tracking-widest mb-3 block">
+              <span className="text-xs font-mono text-accent uppercase tracking-widest mb-3 block">
                 {t("subtitle")}
               </span>
             </Reveal>
@@ -27,28 +27,8 @@ export function AboutSnippet() {
               </h2>
             </Reveal>
 
-            {/* Profile Avatar Card with subtle blue ring */}
             <Reveal delay={0.2} className="mb-8">
-              <div className="relative rounded-2xl overflow-hidden border border-border/80 bg-card p-3 shadow-md group">
-                <div className="relative aspect-4/3 rounded-xl overflow-hidden bg-muted">
-                  <Image
-                    src="/images/profile-1.jpeg"
-                    alt="Mohamed Abdelhamed Mahmoud"
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-103"
-                    sizes="(max-width: 768px) 100vw, 360px"
-                  />
-                  <div className="absolute inset-0 bg-linear-to-t from-background via-background/50 to-transparent" />
-                  <div className="absolute bottom-3 start-3 end-3 flex items-center justify-between text-xs font-mono">
-                    <span className="px-2 py-1 rounded bg-background/90 text-foreground border border-border/60">
-                      Full-Stack Developer
-                    </span>
-                    <span className="text-accent.blue bg-accent.blue/10 px-2 py-1 rounded border border-accent.blue/30 font-medium">
-                      Cairo, Egypt
-                    </span>
-                  </div>
-                </div>
-              </div>
+              <Portrait src="/images/standing.webp" alt="Mohamed Abdelhamed" />
             </Reveal>
 
             {/* Stats with subtle blue accent highlight */}
@@ -56,7 +36,7 @@ export function AboutSnippet() {
               {stats.map((stat, idx) => (
                 <StaggerItem key={stat.value}>
                   <div className="p-3 rounded-lg border border-border/70 bg-card/60">
-                    <div className={`text-2xl font-bold mb-0.5 ${idx === 1 ? 'text-accent.blue' : 'text-foreground'}`}>
+                    <div className={`text-2xl font-bold mb-0.5 ${idx === 1 ? 'text-accent' : 'text-foreground'}`}>
                       {stat.value}
                     </div>
                     <div className="text-[11px] text-muted-foreground leading-snug">
@@ -99,9 +79,9 @@ export function AboutSnippet() {
                 ].map((item, i) => (
                   <div
                     key={i}
-                    className="flex items-start gap-2.5 p-3 rounded-lg border border-border/70 bg-card/40 hover:border-accent.blue/40 transition-colors"
+                    className="flex items-start gap-2.5 p-3 rounded-lg border border-border/70 bg-card/40 hover:border-accent/40 transition-colors"
                   >
-                    <CheckCircle2 size={16} className="text-accent.blue shrink-0 mt-0.5" />
+                    <CheckCircle2 size={16} className="text-accent shrink-0 mt-0.5" />
                     <span className="text-xs font-medium text-foreground">
                       {locale === "ar" ? item.ar : item.en}
                     </span>
@@ -112,8 +92,8 @@ export function AboutSnippet() {
 
             <Reveal delay={0.2}>
               <div className="p-5 border border-border/90 rounded-xl bg-card/60 relative overflow-hidden">
-                <div className="absolute top-0 end-0 w-32 h-32 bg-accent.blue/5 rounded-full blur-2xl pointer-events-none" />
-                <div className="flex items-center gap-2 mb-2 text-accent.blue text-xs font-mono uppercase tracking-widest">
+                <div className="absolute top-0 end-0 w-32 h-32 bg-accent/5 rounded-full blur-2xl pointer-events-none" />
+                <div className="flex items-center gap-2 mb-2 text-accent text-xs font-mono uppercase tracking-widest">
                   <Code2 size={14} />
                   <span>{t("philosophy_title")}</span>
                 </div>
@@ -124,7 +104,7 @@ export function AboutSnippet() {
             </Reveal>
 
             <Reveal delay={0.25}>
-              <p className="text-sm text-muted-foreground italic border-s-2 border-accent.blue ps-4">
+              <p className="text-sm text-muted-foreground italic border-s-2 border-accent ps-4">
                 {t("currentFocus")}
               </p>
             </Reveal>
@@ -132,12 +112,12 @@ export function AboutSnippet() {
             <Reveal delay={0.3} className="pt-2">
               <Link
                 href={`/${locale}/about`}
-                className="group inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-accent.blue transition-colors"
+                className="group inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-accent transition-colors"
               >
                 <span>{t("cta")}</span>
                 <ArrowUpRight
                   size={16}
-                  className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 text-accent.blue"
+                  className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 text-accent"
                 />
               </Link>
             </Reveal>

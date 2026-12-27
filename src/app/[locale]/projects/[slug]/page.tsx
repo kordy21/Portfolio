@@ -6,6 +6,7 @@ import { getTranslations } from "next-intl/server";
 import { ArrowLeft, ArrowRight, ExternalLink, ArrowUpRight } from "lucide-react";
 import { projects, getProjectBySlug, getAllSlugs } from "@/data/projects";
 import { getLocalizedValue } from "@/lib/utils";
+import { BuildStory } from "@/components/projects/BuildStory";
 import { Reveal } from "@/components/animations/Reveal";
 import { StaggerContainer, StaggerItem } from "@/components/animations/StaggerContainer";
 
@@ -26,7 +27,7 @@ export async function generateMetadata({
   const title = getLocalizedValue(project.title, locale);
   const desc = getLocalizedValue(project.shortDescription, locale);
   return {
-    title: `${title} — Mohamed Abdelhamed`,
+    title,
     description: desc,
     openGraph: { title, description: desc, images: [{ url: project.image }] },
   };
@@ -48,7 +49,6 @@ export default async function ProjectDetailPage({
   const category = getLocalizedValue(project.category, locale);
   const shortDesc = getLocalizedValue(project.shortDescription, locale);
   const description = getLocalizedValue(project.description, locale);
-  const challenge = getLocalizedValue(project.challenge, locale);
   const solution = getLocalizedValue(project.solution, locale);
   const role = getLocalizedValue(project.role, locale);
 
@@ -80,7 +80,7 @@ export default async function ProjectDetailPage({
             {/* Left */}
             <div>
               <Reveal>
-                <span className="text-xs font-mono text-accent.blue uppercase tracking-widest mb-4 block">
+                <span className="text-xs font-mono text-accent uppercase tracking-widest mb-4 block">
                   {category}
                 </span>
               </Reveal>
@@ -98,7 +98,7 @@ export default async function ProjectDetailPage({
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-2 px-5 py-2.5 bg-foreground text-background rounded-lg text-sm font-medium hover:bg-accent.blue hover:text-white transition-all shadow-sm"
+                    className="group inline-flex items-center gap-2 px-5 py-2.5 bg-foreground text-background rounded-lg text-sm font-medium hover:bg-accent-solid hover:text-accent-foreground transition-all shadow-sm"
                   >
                     <ExternalLink size={14} />
                     {t("viewLive")}
@@ -109,7 +109,7 @@ export default async function ProjectDetailPage({
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 border border-border rounded-lg text-sm font-medium hover:border-accent.blue hover:text-accent.blue hover:bg-accent.blue/5 transition-all"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 border border-border rounded-lg text-sm font-medium hover:border-accent hover:text-accent hover:bg-accent/5 transition-all"
                   >
                     {t("viewCode")}
                   </a>
@@ -148,21 +148,7 @@ export default async function ProjectDetailPage({
         </div>
       </section>
 
-      {/* ── Cover Image ──────────────────────────────────────────────── */}
-      <Reveal className="w-full bg-muted" direction="none">
-        <div className="container-custom py-8">
-          <div className="relative aspect-[16/9] overflow-hidden rounded-xl">
-            <Image
-              src={project.image}
-              alt={title}
-              fill
-              className="object-cover"
-              priority
-              sizes="(max-width: 1280px) 100vw, 1280px"
-            />
-          </div>
-        </div>
-      </Reveal>
+      <BuildStory project={project} locale={locale} />
 
       {/* ── Content ──────────────────────────────────────────────────── */}
       <div className="container-custom py-16 md:py-24">
@@ -180,21 +166,13 @@ export default async function ProjectDetailPage({
 
           <div className="line-separator mb-16" />
 
-          {/* Challenge & Solution */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 mb-16">
-            <Reveal>
-              <h2 className="text-xs font-mono text-accent uppercase tracking-widest mb-4">
-                {t("challenge")}
-              </h2>
-              <p className="text-sm text-muted-foreground leading-relaxed">{challenge}</p>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <h2 className="text-xs font-mono text-accent uppercase tracking-widest mb-4">
-                {t("solution")}
-              </h2>
-              <p className="text-sm text-muted-foreground leading-relaxed">{solution}</p>
-            </Reveal>
-          </div>
+          {/* Solution */}
+          <Reveal className="mb-16">
+            <h2 className="text-xs font-mono text-accent uppercase tracking-widest mb-4">
+              {t("solution")}
+            </h2>
+            <p className="text-sm md:text-base text-muted-foreground leading-relaxed">{solution}</p>
+          </Reveal>
 
           <div className="line-separator mb-16" />
 

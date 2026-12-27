@@ -11,14 +11,14 @@ export function PromoBanner() {
     <section className="py-16 md:py-20 border-t border-border">
       <div className="container-custom">
         <Reveal>
-          <div className="relative rounded-2xl overflow-hidden border border-border/80 bg-linear-to-r from-card via-card/80 to-accent.blue/5 p-8 md:p-12 shadow-sm">
+          <div className="relative rounded-2xl overflow-hidden border border-border/80 bg-linear-to-r from-card via-card/80 to-accent/5 p-8 md:p-12 shadow-sm">
             {/* Subtle Blue ambient glow */}
-            <div className="absolute -end-16 -bottom-16 w-80 h-80 rounded-full bg-accent.blue/10 blur-3xl pointer-events-none" />
+            <div className="absolute -end-16 -bottom-16 w-80 h-80 rounded-full bg-accent/10 blur-3xl pointer-events-none" />
             <div className="absolute start-1/4 -top-16 w-60 h-60 rounded-full bg-accent/5 blur-2xl pointer-events-none" />
 
             <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
               <div className="max-w-2xl">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-accent.blue/30 bg-accent.blue/10 text-accent.blue text-xs font-mono mb-4">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-accent/30 bg-accent/10 text-accent text-xs font-mono mb-4">
                   <span>
                     {locale === "ar"
                       ? "جاهز للتعاون وبناء منتجات رقمية استثنائية"
@@ -40,14 +40,14 @@ export function PromoBanner() {
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0 w-full md:w-auto">
                 <Link
                   href={`/${locale}/contact`}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg text-sm font-medium bg-foreground text-background hover:bg-accent.blue hover:text-white transition-all shadow-sm"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg text-sm font-medium bg-foreground text-background hover:bg-accent-solid hover:text-accent-foreground transition-all shadow-sm"
                 >
                   <MessageSquare size={16} />
                   <span>{locale === "ar" ? "تواصل معي الآن" : "Let's Talk"}</span>
                 </Link>
                 <Link
                   href={`/${locale}/experience`}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg text-sm font-medium border border-border bg-card/60 hover:border-accent.blue/50 hover:text-accent.blue transition-all"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg text-sm font-medium border border-border bg-card/60 hover:border-accent/50 hover:text-accent transition-all"
                 >
                   <Terminal size={16} />
                   <span>{locale === "ar" ? "مسيرتي المهنية" : "View Experience"}</span>

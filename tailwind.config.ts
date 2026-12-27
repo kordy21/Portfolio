@@ -27,8 +27,7 @@ const config: Config = {
         accent: {
           DEFAULT: "hsl(var(--accent))",
           foreground: "hsl(var(--accent-foreground))",
-          blue: "hsl(var(--accent-blue))",
-          "blue-foreground": "hsl(var(--accent-blue-foreground))",
+          solid: "hsl(var(--accent-solid))",
         },
         border: "hsl(var(--border))",
         card: {

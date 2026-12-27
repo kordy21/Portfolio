@@ -49,8 +49,8 @@ export function ProjectCard({ project, index = 0, featured = false }: ProjectCar
 
           {/* Arrow */}
           <div className="absolute top-4 end-4 opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-1 group-hover:translate-y-0">
-            <div className="w-9 h-9 rounded-full bg-background/95 backdrop-blur-sm flex items-center justify-center shadow-md border border-border group-hover:border-accent.blue/50">
-              <ArrowUpRight size={16} className="text-foreground group-hover:text-accent.blue transition-colors" />
+            <div className="w-9 h-9 rounded-full bg-background/95 backdrop-blur-sm flex items-center justify-center shadow-md border border-border group-hover:border-accent/50">
+              <ArrowUpRight size={16} className="text-foreground group-hover:text-accent transition-colors" />
             </div>
           </div>
 
@@ -65,7 +65,7 @@ export function ProjectCard({ project, index = 0, featured = false }: ProjectCar
         {/* Content */}
         <div>
           <div className="flex items-start justify-between gap-2 mb-1">
-            <h3 className="font-semibold text-base text-foreground group-hover:text-accent.blue transition-colors duration-200">
+            <h3 className="font-semibold text-base text-foreground group-hover:text-accent transition-colors duration-200">
               {title}
             </h3>
             <span className="text-xs text-muted-foreground font-mono shrink-0 mt-0.5">

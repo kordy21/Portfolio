@@ -58,7 +58,7 @@ export default function ContactPage() {
   const inputClass = (field: keyof FormState) =>
     `w-full bg-transparent border rounded-lg px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/60 outline-none transition-colors focus:ring-1 ${errors[field]
       ? "border-destructive focus:ring-destructive/30"
-      : "border-border/80 focus:border-accent.blue focus:ring-accent.blue/20"
+      : "border-border/80 focus:border-accent focus:ring-accent/20"
     }`;
 
   return (
@@ -68,7 +68,7 @@ export default function ContactPage() {
           {/* ── Left: Info ── */}
           <div>
             <Reveal>
-              <span className="text-xs font-mono text-accent.blue uppercase tracking-widest mb-4 block">
+              <span className="text-xs font-mono text-accent uppercase tracking-widest mb-4 block">
                 Contact
               </span>
               <h1 className="text-display-1 font-bold tracking-tight mb-4">{t("title")}</h1>
@@ -257,7 +257,7 @@ export default function ContactPage() {
                     <button
                       type="submit"
                       disabled={status === "loading"}
-                      className="w-full py-3 px-6 bg-foreground text-background rounded-lg text-sm font-medium hover:bg-accent.blue dark:hover:text-white disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-200 shadow-sm"
+                      className="w-full py-3 px-6 bg-foreground text-background rounded-lg text-sm font-medium hover:bg-accent-solid dark:hover:text-accent-foreground disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-200 shadow-sm"
                     >
                       {status === "loading" ? (
                         <span className="flex items-center justify-center gap-2">

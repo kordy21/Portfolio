@@ -84,7 +84,7 @@ export const skillCategories: SkillCategory[] = [
 ];
 
 export const stats = [
-  { value: "2.5+", label: { en: "Years Experience", ar: "سنوات خبرة" } },
+  { value: "3+", label: { en: "Years Experience", ar: "سنوات خبرة" } },
   { value: "6", label: { en: "Products Delivered", ar: "منتجات مُنجزة" } },
   { value: "13", label: { en: "Production Apps", ar: "تطبيق في الإنتاج" } },
 ];
